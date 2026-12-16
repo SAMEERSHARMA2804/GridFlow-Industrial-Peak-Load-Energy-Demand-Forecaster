@@ -1,67 +1,59 @@
-# Energy consumption prediction using LSTM/GRU networks in PyTorch
+# GridFlow — Hourly Energy Consumption Forecasting
 
-## Project Overview
-An hourly energy consumption prediction service for PJM Interconnection LLC Energy Consumption dataset based on GRU/LSTM networks using PyTorch framework.
+GridFlow is a notebook-based time-series learning project that compares **LSTM** and **GRU** recurrent neural networks for forecasting hourly electricity consumption from historical data.
 
-In this project, I will use GRU and LSTM models for a time series prediction task. The goal is to **create a model that can accurately predict energy usage in the next hour** given historical consumption data provided by PJM Interconnection LLC Energy Consumption Dataset. I will be using both the GRU and LSTM model to train on a set of historical data and evaluate both models on an unseen test set. To do so, I'll start with feature selection, data-preprocessing, followed by defining, training, and eventually evaluating the models. I will use the PyTorch library to implement both types of models along with other common Python libraries used in data analytics. Finally, I will compare the performance of the GRU model against an LSTM model as well. 
+The notebook uses the Hourly Energy Consumption dataset published on Kaggle and explores preprocessing, model training, and evaluation on unseen time-series data.
 
----
-## Preparing the environment
-**Note**: I have tested this project on __Linux__. It can surely be run on Windows and Mac with some little changes.
+## Project contents
 
-Before you can experiment with the code, you'll have to make sure that you have all the libraries and dependencies required to support this project. You will mainly need Python 3, PyTorch and its torchvision, OpenCV, Matplotlib, and tqdm.
+- **Energy consumption prediction using LSTM-GRU in PyTorch.ipynb** — main walkthrough and experiments.
+- **requirements.txt** — Python dependencies.
+- **data/** — location for the downloaded dataset.
+- **models/** — location for model artifacts.
+- **imgs/** — result visualizations.
 
-1. Clone the repository, and navigate to the downloaded folder.
-```
-git clone https://github.com/iamirmasoud/energy-consumption-prediction .git
-cd energy-consumption-prediction 
-```
+## Dataset
 
-2. Create (and activate) a new environment, named `energy_env` with Python 3.8. If prompted to proceed with the install `(Proceed [y]/n)` type y.
+Download the [Hourly Energy Consumption dataset](https://www.kaggle.com/robikscube/hourly-energy-consumption) and place the required CSV file(s) in the data/ directory as expected by the notebook.
 
-	```shell
-	conda create -n energy_env python=3.8
-	source activate energy_env
-	```
-	
-	At this point your command line should look something like: `(energy_env) <User>:energy-consumption-prediction  <user>$`. The `(energy_env)` indicates that your environment has been activated, and you can proceed with further package installations.
+The dataset contains hourly electricity consumption observations for multiple regions in the United States. Check the notebook's data-loading cells for the exact file name and columns expected.
 
-6. Before you can experiment with the code, you'll have to make sure that you have all the libraries and dependencies required to support this project. You will mainly need Python3.8+, PyTorch and its torchvision, and Matplotlib. You can install dependencies using:
-```
-pip install -r requirements.txt
-```
+## Run the notebook
 
-7. Navigate back to the repo. (Also, your source environment should still be activated at this point.)
-```shell
-cd energy-consumption-prediction 
-```
+### 1. Clone this repository
 
-8. Open the directory of notebooks, using the below command. You'll see all the project files appear in your local environment; open the first notebook and follow the instructions.
-```shell
-jupyter notebook
-```
+    git clone https://github.com/SAMEERSHARMA2804/GridFlow-Industrial-Peak-Load-Energy-Demand-Forecaster.git
+    cd GridFlow-Industrial-Peak-Load-Energy-Demand-Forecaster
 
-9. Once you open any of the project notebooks, make sure you are in the correct `energy_env` environment by clicking `Kernel > Change Kernel > energy_env`.
+### 2. Create an environment and install dependencies
 
+    python -m venv .venv
 
-### Data
+**Windows PowerShell**
 
-The dataset that we will be using is the [PJM Interconnection LLC Energy Consumption Dataset](https://www.kaggle.com/robikscube/hourly-energy-consumption) provided by Kaggle. The dataset contains power consumption data across different regions around the United States recorded on an hourly basis.
+    .venv\Scripts\Activate.ps1
 
-Please download data and put it under the `data` subdirectory. 
+**macOS / Linux**
 
-### Use the pre-trained model
+    source .venv/bin/activate
 
-You can use my pre-trained models for your own experimentation. I put them in the `models` directory.
+Then install and launch Jupyter:
 
-## Results
-While the GRU model may have made smaller errors and edged the LSTM model slightly in terms of sMAPE (Symmetric Mean Absolute Percentage Error), the difference is insignificant and thus inconclusive. There have been many other tests conducted by others comparing both these models but there has largely been no clear winner as to which is the better architecture overall. 
+    pip install -r requirements.txt
+    jupyter notebook
 
-Here are samples of energy consumption prediction results on test set for four different regions:
-![alt text](imgs/prediction_example.png)
+Open the notebook and run the cells in order. A GPU is not required for the basic experiments; Google Colab can be used if local compute is limited.
 
-It looks like the models are largely successful in predicting the trends of energy consumption. While they may still get some changes wrong, such as delays in predicting a drop in consumption, the predictions follow very closely to the actual line on the test set. This is due to the nature of energy consumption data and the fact that there are patterns and cyclical changes that the model can account for. Tougher time-series prediction problems such as stock price prediction or sales volume prediction may have data that is largely random or doesn’t have predictable patterns, and in such cases, the accuracy will definitely be lower.
+## Models and evaluation
 
+The notebook explores LSTM and GRU models for one-step-ahead hourly consumption prediction and compares their results using the metrics and plots produced in the notebook. Review the notebook outputs for the actual run-specific results; no fixed accuracy figure is claimed here.
 
+## Attribution
 
+The notebook explicitly references the original project by **Amir Masoud**: [amirmasoudsfd/energy-consumption-prediction](https://github.com/amirmasoudsfd/energy-consumption-prediction). This repository should be understood as an adaptation/learning copy of that work. Please retain the upstream attribution and consult the original project for its license and full history.
 
+## Limitations
+
+- Dataset files are not included; download them from the source above.
+- Results depend on the selected region, preprocessing, train/test split, and training configuration.
+- This is an educational forecasting project, not a live grid-operations service.
